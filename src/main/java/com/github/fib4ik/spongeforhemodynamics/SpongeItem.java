@@ -9,10 +9,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public class SpongeItem extends Item {
@@ -24,7 +28,6 @@ public class SpongeItem extends Item {
 
     // Maximum amount of blood removed from the area in one use.
     private static final double SOAK_AMOUNT = 16.0;
-
 
     public SpongeItem(Properties properties) {
         super(properties.durability(MAX_DAMAGE));
@@ -38,6 +41,17 @@ public class SpongeItem extends Item {
 
         if (level instanceof ServerLevel serverLevel) {
             BlockPos pos = context.getClickedPos();
+            BlockState state = level.getBlockState(pos);
+
+            // Wash the sponge in a water cauldron: restore full durability and use up one water level.
+            if (state.is(Blocks.WATER_CAULDRON)) {
+                if (stack.isDamaged()) {
+                    restore_durability(stack, serverLevel, player);
+                    LayeredCauldronBlock.lowerFillLevel(state, serverLevel, pos);
+                }
+                return InteractionResult.sidedSuccess(false);
+            }
+
             soak(player, Vec3.atCenterOf(pos), stack, serverLevel);
         }
 
@@ -54,6 +68,11 @@ public class SpongeItem extends Item {
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    private static void restore_durability(ItemStack stack, ServerLevel serverLevel, Entity entity) {
+        stack.setDamageValue(0);
+        serverLevel.playSound(null, entity.blockPosition(), SoundEvents.SPONGE_ABSORB, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     private static void soak(Player player, Vec3 origin, ItemStack stack, ServerLevel serverLevel) {
