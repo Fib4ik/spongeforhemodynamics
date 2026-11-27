@@ -28,6 +28,13 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = "CurseForge"
+        url = "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
 }
 
 base {
@@ -116,6 +123,10 @@ configurations {
 }
 
 dependencies {
+    // Hemodynamics by breenihilation
+    implementation "curse.maven:blood-physics-mod-1767144:9388689"
+    localRuntime "curse.maven:architectury-api-419699:9608861"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
