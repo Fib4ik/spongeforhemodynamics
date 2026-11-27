@@ -1,0 +1,13 @@
+{
+  "itemGroup.spongeforhemodynamics": "Example Mod Tab",
+  "block.spongeforhemodynamics.example_block": "Example Block",
+  "item.spongeforhemodynamics.example_item": "Example Item",
+
+  "spongeforhemodynamics.configuration.title": "Sponge for hemodynamics Configs",
+  "spongeforhemodynamics.configuration.section.spongeforhemodynamics.common.toml": "Sponge for hemodynamics Configs",
+  "spongeforhemodynamics.configuration.section.spongeforhemodynamics.common.toml.title": "Sponge for hemodynamics Configs",
+  "spongeforhemodynamics.configuration.items": "Item List",
+  "spongeforhemodynamics.configuration.logDirtBlock": "Log Dirt Block",
+  "spongeforhemodynamics.configuration.magicNumberIntroduction": "Magic Number Text",
+  "spongeforhemodynamics.configuration.magicNumber": "Magic Number"
+}
