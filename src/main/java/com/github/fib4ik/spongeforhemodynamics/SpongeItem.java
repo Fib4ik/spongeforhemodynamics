@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
@@ -68,6 +69,15 @@ public class SpongeItem extends Item {
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    @Override
+    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        if (stack.isDamaged() && entity.isInWater() && entity.level() instanceof ServerLevel serverLevel) {
+            restore_durability(stack, serverLevel, entity);
+        }
+
+        return false;
     }
 
     private static void restore_durability(ItemStack stack, ServerLevel serverLevel, Entity entity) {
