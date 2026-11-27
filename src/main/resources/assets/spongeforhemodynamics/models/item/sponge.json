@@ -1,6 +1,16 @@
 {
-    "parent": "minecraft:item/handheld",
-    "textures": {
-        "layer0": "spongeforhemodynamics:item/sponge_icon"
+    "gui_light": "front",
+    "patent": "minecraft:item/handheld",
+    "loader": "neoforge:separate_transforms",
+    "base": {
+        "parent": "spongeforhemodynamics:item/sponge_3d"
+    },
+    "perspectives": {
+        "gui": {
+            "parent": "spongeforhemodynamics:item/sponge_2d"
+        },
+        "fixed": {
+            "parent": "spongeforhemodynamics:item/sponge_2d"
+        }
     }
 }
