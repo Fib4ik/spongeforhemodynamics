@@ -75,6 +75,9 @@ public class SpongeItem extends Item {
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if (stack.isDamaged() && entity.isInWater() && entity.level() instanceof ServerLevel serverLevel) {
             restore_durability(stack, serverLevel, entity);
+
+	    // Create a new copy of object for updating render
+            entity.setItem(stack.copy());
         }
 
         return false;
