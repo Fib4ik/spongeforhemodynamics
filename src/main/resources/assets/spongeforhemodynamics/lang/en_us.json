@@ -1,3 +1,5 @@
 {
-  "item.spongeforhemodynamics.sponge": "Sponge"
+  "item.spongeforhemodynamics.sponge": "Sponge",
+  "jei.spongeforhemodynamics.category.shearing_block": "Block Shearing",
+  "jei.spongeforhemodynamics.hint.right_click_shears": "Right-click block with shears"
 }
